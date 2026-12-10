@@ -381,3 +381,41 @@ html.sin-intro .intro { display: none; }
 .hero-cifras dd, .cifras span { color: #9e9e9e; }
 .pieza:focus-visible, .prog:focus-visible, .vid:focus-visible { outline: 3px solid var(--naranja); outline-offset: 4px; }
 .lista a:focus-visible { outline-offset: -2px; }
+
+/* ===== Ronda 4: tira arrastrable y carta de jugador ===== */
+.manifiesto { display: grid; grid-template-columns: 1.55fr 1fr; gap: 70px; align-items: center; max-width: none; }
+.manifiesto-pie { gap: 12px; flex-wrap: wrap; }
+.carta { justify-self: center; width: min(360px, 100%); perspective: 900px; }
+.carta-int { position: relative; overflow: hidden; border-radius: 22px; padding: 18px 18px 20px; aspect-ratio: 5 / 7.4;
+  background: linear-gradient(160deg, #ff7a3d 0%, #ff5a1f 35%, #b3360c 100%); color: #111;
+  box-shadow: 0 30px 60px rgb(0 0 0 / .5), inset 0 0 0 2px rgb(255 255 255 / .25); transform-style: preserve-3d; transition: transform .2s ease-out; }
+.carta-int::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 14px); pointer-events: none; }
+.carta-int::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--bx, 30%) var(--by, 20%), rgb(255 255 255 / .35), transparent 45%); mix-blend-mode: soft-light; pointer-events: none; }
+.carta-cab { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 10px; }
+.carta-num { font: 400 64px/.8 var(--cond); }
+.carta-pos { font: 700 11px/1.2 var(--base); letter-spacing: .12em; text-transform: uppercase; padding-top: 4px; }
+.carta-cab img { margin-left: auto; }
+.carta-foto { position: absolute; z-index: 1; left: 50%; bottom: 92px; width: 72%; height: auto; filter: drop-shadow(0 12px 18px rgb(0 0 0 / .35)); transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.carta-nombre { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 58px; font: 400 52px/.85 var(--cond); text-transform: uppercase; color: #111; }
+.carta-nombre small { display: block; font-size: .42em; letter-spacing: .1em; }
+.carta-stats { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid rgb(0 0 0 / .35); padding-top: 8px; }
+.carta-stats div { text-align: center; }
+.carta-stats dt { font: 700 10px var(--base); letter-spacing: .14em; }
+.carta-stats dd { font: 400 22px/1 var(--cond); }
+
+.tira { margin-top: 70px; }
+.tira-cab { display: flex; justify-content: space-between; align-items: baseline; }
+.tira-ayuda { color: var(--gris); font-size: 13px; }
+.tira-pista { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--naranja) #1a1a1a; -webkit-overflow-scrolling: touch; }
+.tira-pista.arrastrando { cursor: grabbing; scroll-snap-type: none; }
+.tira-pista.arrastrando .tira-item { pointer-events: none; }
+.tira-pista:focus-visible { outline: 3px solid var(--naranja); outline-offset: 4px; }
+.tira-item { flex: none; position: relative; height: 340px; scroll-snap-align: start; border-radius: 14px; overflow: hidden; background: var(--carbon); }
+.tira-item img { height: 100%; width: auto; max-width: none; user-select: none; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tira-item:hover img { transform: scale(1.04); }
+.tira-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px; background: linear-gradient(transparent, rgb(0 0 0 / .85)); font: 400 20px var(--cond); text-transform: uppercase; }
+@media (max-width: 1000px) {
+  .manifiesto { grid-template-columns: 1fr; gap: 50px; }
+  .carta { width: min(320px, 86%); }
+}
+@media (max-width: 640px) { .tira-item { height: 240px; } .carta-nombre { font-size: 44px; } }

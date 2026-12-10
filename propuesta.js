@@ -376,3 +376,42 @@ if (!quieto && 'IntersectionObserver' in window) {
   if (!pie || !('IntersectionObserver' in window) || matchMedia('(hover: hover)').matches) return;
   new IntersectionObserver((es) => es.forEach((e) => pie.classList.toggle('lleno', e.isIntersecting)), { threshold: .6 }).observe(pie);
 })();
+
+/* ===== Ronda 4 ===== */
+// Tira de momentos: se arrastra con el ratón (en táctil se desliza normal) y con flechas del teclado.
+(() => {
+  const pista = document.getElementById('tira-pista');
+  if (!pista) return;
+  let abajo = false, x0 = 0, s0 = 0, movio = false;
+  pista.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    abajo = true; movio = false; x0 = e.clientX; s0 = pista.scrollLeft; pista.setPointerCapture(e.pointerId);
+  });
+  pista.addEventListener('pointermove', (e) => {
+    if (!abajo) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 4) { movio = true; pista.classList.add('arrastrando'); }
+    pista.scrollLeft = s0 - dx;
+  });
+  const soltar = () => { abajo = false; pista.classList.remove('arrastrando'); };
+  pista.addEventListener('pointerup', soltar);
+  pista.addEventListener('pointercancel', soltar);
+  pista.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { pista.scrollBy({ left: 360, behavior: quieto ? 'auto' : 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { pista.scrollBy({ left: -360, behavior: quieto ? 'auto' : 'smooth' }); e.preventDefault(); }
+  });
+})();
+
+// Carta de jugador: se inclina con el ratón y brilla donde está el cursor.
+(() => {
+  const carta = document.querySelector('.carta');
+  if (!carta || quieto || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const int = carta.querySelector('.carta-int');
+  carta.addEventListener('mousemove', (e) => {
+    const r = carta.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    int.style.transform = `rotateY(${(px - .5) * 16}deg) rotateX(${(.5 - py) * 14}deg)`;
+    int.style.setProperty('--bx', px * 100 + '%'); int.style.setProperty('--by', py * 100 + '%');
+  });
+  carta.addEventListener('mouseleave', () => { int.style.transform = ''; });
+})();
