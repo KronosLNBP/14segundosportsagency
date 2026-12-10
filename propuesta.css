@@ -372,3 +372,12 @@ html.sin-intro .intro { display: none; }
   .hero-titulo { align-self: start; margin-top: 22px; }
   .hero-fer { height: 60%; }
 }
+
+/* ===== Ronda 3: accesibilidad ===== */
+.saltar { position: fixed; z-index: 400; top: 10px; left: 10px; padding: 12px 18px; border-radius: 10px; background: var(--naranja); color: #111; font-weight: 700; transform: translateY(-150%); transition: transform .2s; }
+.saltar:focus { transform: none; }
+.m-sub { color: #9a9a9a; }
+.m-label { color: #b0b0b0; }
+.hero-cifras dd, .cifras span { color: #9e9e9e; }
+.pieza:focus-visible, .prog:focus-visible, .vid:focus-visible { outline: 3px solid var(--naranja); outline-offset: 4px; }
+.lista a:focus-visible { outline-offset: -2px; }

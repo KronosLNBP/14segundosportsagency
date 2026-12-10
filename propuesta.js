@@ -201,7 +201,9 @@ if (!quieto && 'IntersectionObserver' in window) {
   let pendiente = false;
   const revisar = () => {
     pendiente = false;
-    barra.classList.toggle('ver', window.scrollY >= hero.offsetHeight * 0.75);
+    const ver = window.scrollY >= hero.offsetHeight * 0.75;
+    barra.classList.toggle('ver', ver);
+    barra.inert = !ver; // oculta para teclado y lectores mientras no se ve
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
   revisar();
@@ -316,6 +318,14 @@ if (!quieto && 'IntersectionObserver' in window) {
     if (e.isIntersecting) { e.target.classList.add('revelado'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -12% 0px' });
   titulos.forEach((h) => io.observe(h));
+  // Respaldo: si se salta a una sección con un enlace, revela lo que ya está a la vista o arriba.
+  let pend = false;
+  const revisar = () => {
+    pend = false;
+    titulos.forEach((h) => { if (!h.classList.contains('revelado') && h.getBoundingClientRect().top < innerHeight * 0.95) h.classList.add('revelado'); });
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; setTimeout(revisar, 120); } }, { passive: true });
+  addEventListener('hashchange', revisar);
 })();
 
 // Cursor que sigue al ratón (solo escritorio con ratón).
