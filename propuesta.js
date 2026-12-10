@@ -189,6 +189,7 @@ if (!quieto && 'IntersectionObserver' in window) {
   addEventListener('resize', rearmar);
   if (img.complete) armar(); else img.addEventListener('load', armar);
   if (document.fonts) document.fonts.ready.then(rearmar);
+  img.addEventListener('transitionend', rearmar); // la foto entra con animación: medir cuando termina
 })();
 
 /* Barra de redes: aparece por la izquierda cuando la foto de la portada ya se rompió
@@ -288,4 +289,80 @@ if (!quieto && 'IntersectionObserver' in window) {
       modal.querySelector('.vid-cerrar').focus();
     });
   });
+})();
+
+/* ===== Ronda 2 ===== */
+// Portada lista: suben las letras y entra Fer (después de la intro, si la hubo).
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const intro = document.getElementById('intro');
+  const listo = () => hero.classList.add('listo');
+  if (!intro || document.documentElement.classList.contains('sin-intro') || quieto) { requestAnimationFrame(listo); return; }
+  new MutationObserver((m, o) => { if (intro.classList.contains('fuera')) { setTimeout(listo, 150); o.disconnect(); } })
+    .observe(intro, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(listo, 3500); // por si acaso
+})();
+
+// Títulos h2: cada renglón sube desde abajo al aparecer.
+(() => {
+  if (quieto || !('IntersectionObserver' in window)) return;
+  const titulos = document.querySelectorAll('main h2');
+  titulos.forEach((h) => {
+    const partes = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = partes.map((p) => `<span class="renglon"><span>${p.trim()}</span></span>`).join('');
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('revelado'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  titulos.forEach((h) => io.observe(h));
+})();
+
+// Cursor que sigue al ratón (solo escritorio con ratón).
+(() => {
+  if (quieto || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const anillo = document.createElement('div'); anillo.className = 'cursor'; anillo.setAttribute('aria-hidden', 'true');
+  const punto = document.createElement('div'); punto.className = 'cursor-punto'; punto.setAttribute('aria-hidden', 'true');
+  document.body.append(anillo, punto);
+  let x = innerWidth / 2, y = innerHeight / 2, ax = x, ay = y;
+  addEventListener('mousemove', (e) => {
+    x = e.clientX; y = e.clientY;
+    punto.style.transform = `translate(${x}px, ${y}px)`;
+    anillo.classList.add('activo'); punto.classList.add('activo');
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { anillo.classList.remove('activo'); punto.classList.remove('activo'); });
+  const mover = () => {
+    ax += (x - ax) * 0.18; ay += (y - ay) * 0.18;
+    anillo.style.transform = `translate(${ax}px, ${ay}px)`;
+    requestAnimationFrame(mover);
+  };
+  mover();
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest('.vid, .pieza, .prog, a, button');
+    anillo.classList.toggle('sobre', !!t);
+    const etiqueta = e.target.closest('.vid') ? 'Play' : e.target.closest('.pieza') ? 'Ver' : e.target.closest('.prog') ? 'Ir' : '';
+    anillo.classList.toggle('texto', !!etiqueta);
+    anillo.textContent = etiqueta;
+  });
+})();
+
+// Botones magnéticos: se acercan un poco al cursor.
+(() => {
+  if (quieto || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.btn, .redes-lateral a').forEach((b) => {
+    b.classList.add('magnetico');
+    b.addEventListener('mousemove', (e) => {
+      const r = b.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) / r.width, dy = (e.clientY - r.top - r.height / 2) / r.height;
+      b.style.transform = `translate(${dx * 10}px, ${dy * 8}px)`;
+    });
+    b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+  });
+})();
+
+// Pie: en táctil, el texto grande se llena al llegar al final.
+(() => {
+  const pie = document.querySelector('.pie');
+  if (!pie || !('IntersectionObserver' in window) || matchMedia('(hover: hover)').matches) return;
+  new IntersectionObserver((es) => es.forEach((e) => pie.classList.toggle('lleno', e.isIntersecting)), { threshold: .6 }).observe(pie);
 })();
