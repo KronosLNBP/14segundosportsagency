@@ -190,3 +190,18 @@ if (!quieto && 'IntersectionObserver' in window) {
   if (img.complete) armar(); else img.addEventListener('load', armar);
   if (document.fonts) document.fonts.ready.then(rearmar);
 })();
+
+/* Barra de redes: aparece por la izquierda cuando la foto de la portada ya se rompió
+   (al final de la portada) y se esconde al volver arriba. */
+(() => {
+  const barra = document.getElementById('redes-lateral');
+  const hero = document.querySelector('.hero');
+  if (!barra || !hero) return;
+  let pendiente = false;
+  const revisar = () => {
+    pendiente = false;
+    barra.classList.toggle('ver', window.scrollY >= hero.offsetHeight * 0.75);
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
+  revisar();
+})();

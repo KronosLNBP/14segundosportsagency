@@ -207,3 +207,34 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outli
 
 /* Vidrio de la portada */
 .hero-vidrio { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+
+/* Barra lateral de redes */
+.redes-lateral { position: fixed; z-index: 45; left: 0; top: 50%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 12px; border-radius: 0 18px 18px 0;
+  background: rgb(20 20 20 / .92); backdrop-filter: blur(10px); border: 1px solid var(--linea); border-left: 0;
+  transform: translate(-110%, -50%); transition: transform .6s cubic-bezier(.2,.9,.25,1.15); }
+.redes-lateral.ver { transform: translate(0, -50%); }
+.redes-titulo { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 15px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--naranja); margin-bottom: 6px; }
+.redes-lateral a { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgb(255 255 255 / .06); color: #fff;
+  opacity: 0; transform: translateX(-24px); transition: opacity .4s, transform .5s cubic-bezier(.2,.9,.25,1.2), background-color .2s, color .2s; }
+.redes-lateral.ver a { opacity: 1; transform: none; }
+.redes-lateral.ver a:nth-of-type(1) { transition-delay: .15s, .15s, 0s, 0s; }
+.redes-lateral.ver a:nth-of-type(2) { transition-delay: .27s, .27s, 0s, 0s; }
+.redes-lateral.ver a:nth-of-type(3) { transition-delay: .39s, .39s, 0s, 0s; }
+.redes-lateral svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.redes-lateral svg .lleno { fill: currentColor; stroke: none; }
+.redes-lateral a:hover { background: var(--naranja); color: #111; }
+.redes-nombre { position: absolute; left: calc(100% + 12px); padding: 6px 12px; border-radius: 999px; background: var(--naranja); color: #111; font: 600 13px var(--base); white-space: nowrap;
+  opacity: 0; transform: translateX(-8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.redes-lateral a:hover .redes-nombre, .redes-lateral a:focus-visible .redes-nombre { opacity: 1; transform: none; }
+.redes-linea { width: 1px; height: 46px; margin-top: 6px; background: linear-gradient(var(--naranja), transparent); }
+@media (min-width: 1001px) { :root { --lado: clamp(96px, 6.6vw, 116px); } }
+@media (max-width: 1000px) {
+  .redes-lateral { top: auto; bottom: 14px; left: 12px; flex-direction: row; padding: 8px; border: 1px solid var(--linea); border-radius: 999px; transform: translate(-130%, 0); }
+  .redes-lateral.ver { transform: translate(0, 0); }
+  .redes-titulo, .redes-linea, .redes-nombre { display: none; }
+  .redes-lateral a { transform: translateY(16px); }
+}
+@media (max-width: 640px) {
+  .redes-lateral a { width: 44px; height: 44px; }
+  .redes-lateral svg { width: 20px; height: 20px; }
+}
