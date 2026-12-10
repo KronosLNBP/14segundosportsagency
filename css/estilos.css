@@ -169,3 +169,19 @@ nav a[aria-current]{color:var(--naranja2);opacity:1}
   .visor{grid-template-columns:1fr;padding:3.5rem .5rem 1rem}
   .v-ant,.v-sig{display:none}
 }
+
+/* Tema editorial (igual que la portada nueva): Garamond, papel y naranja duela. */
+@font-face { font-family: "Catorce Garamond"; src: url("../fonts/garamond.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Catorce Garamond"; src: url("../fonts/garamond-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+:root { --display: "Catorce Garamond", Georgia, serif; --naranja: #c2410c; --naranja2: #f08a3c; --gris: #f5f1ea; --texto: #151515; }
+body { background: #f5f1ea; }
+h1, h2, h3 { text-transform: none; letter-spacing: -.012em; line-height: 1.04; }
+h1 em, h2 em { font-style: italic; }
+.ceo-hero h1 { line-height: .96; }
+.ceo-hero h1 em, .oscuro h2 em { color: var(--naranja2); }
+.marca span { font: italic 400 1.6rem/1 var(--display); letter-spacing: 0; }
+.kicker { letter-spacing: .24em; font-weight: 600; }
+.oscuro .kicker, .ceo-hero .kicker { color: var(--naranja2); }
+.btn { font-weight: 600; }
+.linea h3 { font-size: 1.6rem; }
+.filtros button[aria-selected="true"] { background: var(--naranja); }

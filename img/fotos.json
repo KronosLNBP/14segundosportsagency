@@ -1,0 +1,66 @@
+{
+ "hero": {
+  "archivo": "hero.jpg",
+  "origen": "fotos14 · fotos-fer-3x3-1",
+  "tamano": [
+   1600,
+   1067
+  ]
+ },
+ "servicio-1": {
+  "archivo": "servicio-1.jpg",
+  "origen": "fotos14 · confe-copa-23-1",
+  "tamano": [
+   1600,
+   1066
+  ]
+ },
+ "servicio-2": {
+  "archivo": "servicio-2.jpg",
+  "origen": "fotos14 · final-26-varonil-lnbp-3",
+  "tamano": [
+   1600,
+   1066
+  ]
+ },
+ "servicio-3": {
+  "archivo": "servicio-3.jpg",
+  "origen": "fotos14 · fotos-diablos-2",
+  "tamano": [
+   1600,
+   1067
+  ]
+ },
+ "panorama": {
+  "archivo": "panorama.jpg",
+  "origen": "fotos14 · copa-value-2024-1",
+  "tamano": [
+   1600,
+   1067
+  ]
+ },
+ "programa-1": {
+  "archivo": "programa-1.jpg",
+  "origen": "fotos14 · post-game-23-fem-1",
+  "tamano": [
+   1600,
+   1067
+  ]
+ },
+ "programa-2": {
+  "archivo": "programa-2.jpg",
+  "origen": "fotos14 · final-fr-vs-astros-2",
+  "tamano": [
+   1600,
+   1067
+  ]
+ },
+ "programa-3": {
+  "archivo": "programa-3.jpg",
+  "origen": "fotos14 · lanzamiento-2024-fem-1",
+  "tamano": [
+   1600,
+   1067
+  ]
+ }
+}

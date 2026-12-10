@@ -1,168 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-MX">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 Segundos Sports Agency · Más allá del juego</title>
-<meta name="description" content="14 Segundos Sports Agency: vivimos, comunicamos e impulsamos el deporte con pasión. Comunicación deportiva, contenido, entrevistas, podcast y cobertura de baloncesto en México.">
-<meta property="og:title" content="14 Segundos Sports Agency">
-<meta property="og:description" content="Vivimos, comunicamos e impulsamos el deporte con pasión. Más allá del juego.">
-<meta property="og:image" content="img/logo.svg">
-<meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=20261210b">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 Segundos Sports Agency · Comunicación deportiva y baloncesto mexicano</title>
+  <meta name="description" content="14 Segundos Sports Agency: comunicación deportiva, entrevistas, contenido y transmisiones para clubes, ligas, torneos y marcas del baloncesto mexicano. Más allá del juego.">
+  <meta name="theme-color" content="#f5f1ea">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="14 Segundos Sports Agency">
+  <meta property="og:title" content="14 Segundos Sports Agency · Más allá del juego">
+  <meta property="og:description" content="Vivimos, comunicamos e impulsamos el deporte con pasión.">
+  <meta property="og:image" content="img/hero.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "14 Segundos Sports Agency",
+    "alternateName": "14” Sports",
+    "description": "Agencia de comunicación y contenido deportivo enfocada en el baloncesto mexicano.",
+    "slogan": "Más allá del juego",
+    "logo": "img/logo.svg",
+    "founder": { "@type": "Person", "name": "Fer Vargas", "jobTitle": "CEO y conductor" },
+    "sameAs": [
+      "https://www.instagram.com/14segundos_/",
+      "https://www.facebook.com/14segundosmasalladeljuego",
+      "https://www.youtube.com/@fervarno"
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="preload" href="fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261210c">
+  <script src="main.js?v=20261210c" defer></script>
 </head>
 <body>
 
-<header class="top" id="top">
-  <a class="marca" href="#inicio" aria-label="14 Segundos, inicio">
-    <img src="img/logo.svg" alt="" width="44" height="44">
-    <span>14 SEGUNDOS<small>SPORTS AGENCY</small></span>
-  </a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-  <nav id="menu">
-    <a href="#nosotros">Nosotros</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#programas">Programas</a>
-    <a href="#cobertura">Cobertura</a>
-    <a href="ceo.html">CEO</a>
-    <a class="btn-nav" href="#contacto">Contacto</a>
-  </nav>
-</header>
+  <header class="menu" data-seccion="MENU">
+    <nav class="enlaces" aria-label="Principal" data-bloque="Menu.Enlaces" data-tipo="caja" data-agente="diseno">
+      <a href="#servicios">Servicios</a>
+      <a href="#programas">Programas</a>
+      <a href="ceo.html">CEO</a>
+    </nav>
+    <a class="marca" href="#" aria-label="14 Segundos Sports Agency, inicio" data-bloque="Menu.Marca" data-tipo="caja" data-agente="marca">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span><span class="marca-nombre">14 Segundos</span><span class="marca-lema">Sports Agency</span></span>
+    </a>
+    <a class="boton boton-duela boton-menu" href="#contacto" data-bloque="Menu.Boton" data-tipo="caja" data-agente="frontend">Contacto</a>
+  </header>
 
-<main>
-<section class="hero" id="inicio">
-  <div class="reloj" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><circle class="pista" cx="100" cy="100" r="90"/><circle class="avance" cx="100" cy="100" r="90"/></svg>
-    <span class="seg" id="seg">14</span>
-  </div>
-  <div class="hero-txt">
-    <p class="kicker">Agencia de comunicación deportiva</p>
-    <h1>Más allá<br>del <em>juego</em></h1>
-    <p class="lead">Vivimos, comunicamos e impulsamos el deporte con pasión. Contamos las historias del baloncesto mexicano desde la duela, el vestidor y la oficina.</p>
-    <div class="cta">
-      <a class="btn" href="#servicios">Conoce lo que hacemos</a>
-      <a class="btn btn-linea" href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">▶ Ver 14” en vivo</a>
+  <main>
+
+    <section class="portada" data-seccion="PORTADA" aria-labelledby="titulo-portada">
+      <div class="portada-escena">
+        <figure class="foto portada-foto" data-bloque="Portada.Foto" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-hero.jpg">
+          <img src="img/hero.jpg" width="1600" height="1067" alt="Fer Vargas conduce en el set de FIBA 3x3 iluminado, junto a la canasta y el marcador">
+        </figure>
+        <p class="aviso" data-bloque="Portada.Aviso" data-tipo="caja" data-agente="diseno"><span></span>14” en vivo · LNBP, CIBACOPA y 3x3</p>
+        <p class="antetitulo" data-bloque="Portada.Antetitulo" data-tipo="texto" data-agente="copy">Agencia de comunicación deportiva · Baloncesto mexicano</p>
+        <h1 class="portada-titulo" id="titulo-portada" data-bloque="Portada.Titulo" data-tipo="texto" data-agente="copy">Más allá<br><em>del juego.</em></h1>
+        <div class="sello" data-bloque="Portada.Sello" data-tipo="caja" data-agente="animacion" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs><path id="giro" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+            <g class="sello-giro"><text><textPath href="#giro" textLength="322">14 SEGUNDOS · MÁS ALLÁ DEL JUEGO ·</textPath></text></g>
+            <text class="sello-centro" x="70" y="85" text-anchor="middle">14”</text>
+          </svg>
+        </div>
+      </div>
+      <div class="barra" role="group" aria-label="Lo que hacemos" data-bloque="Portada.Barra" data-tipo="caja" data-agente="diseno">
+        <dl class="barra-datos">
+          <div><dt>Cobertura</dt><dd>LNBP · CIBACOPA · 3x3</dd></div>
+          <div><dt>Contenido</dt><dd>Entrevistas, podcast y transmisiones</dd></div>
+          <div><dt>Para</dt><dd>Clubes, ligas, academias y marcas</dd></div>
+        </dl>
+        <a class="boton boton-duela boton-barra" href="#contacto">Hagamos equipo →</a>
+      </div>
+    </section>
+
+    <section class="casa" id="nosotros" data-seccion="LA CASA" aria-label="Nosotros">
+      <div class="casa-lado">
+        <p class="indice" data-bloque="Casa.Indice" data-tipo="texto" data-agente="diseno">01 · Nosotros</p>
+        <div class="balon" data-bloque="Casa.Simbolo" data-tipo="caja" data-agente="marca" aria-hidden="true"><span>14”</span></div>
+      </div>
+      <div>
+        <p class="casa-frase" data-bloque="Casa.Frase" data-tipo="texto" data-agente="copy">Después de un rebote ofensivo quedan 14 segundos para atacar. <em>Así trabajamos:</em> rápido, cerca de la jugada y <em>con criterio.</em></p>
+        <p class="casa-firma" data-bloque="Casa.Firma" data-tipo="texto" data-agente="copy">Fer Vargas, CEO y conductor</p>
+      </div>
+    </section>
+
+    <section class="servicios" id="servicios" data-seccion="HABITACIONES" aria-labelledby="titulo-servicios">
+      <div class="servicios-cabecera">
+        <p class="indice" data-bloque="Servicios.Indice" data-tipo="texto" data-agente="diseno">02 · Servicios</p>
+        <h2 id="titulo-servicios" data-bloque="Servicios.Titulo" data-tipo="texto" data-agente="copy">Tu historia,<br><em>contada desde la duela.</em></h2>
+        <p class="entradilla" data-bloque="Servicios.Texto" data-tipo="texto" data-agente="copy">Hacemos que clubes, ligas, torneos y marcas lleguen a su afición con contenido que se ve, se escucha y se comparte.</p>
+        <a class="boton boton-linea" href="#contacto" data-bloque="Servicios.Boton" data-tipo="caja" data-agente="frontend">Pide una propuesta →</a>
+        <ul class="detalles" data-bloque="Servicios.Detalles" data-tipo="caja" data-agente="diseno">
+          <li><span>Redes y prensa</span><span>clubes y torneos</span></li>
+          <li><span>Entrevistas</span><span>a pie de cancha</span></li>
+          <li><span>Marcas</span><span>contenido patrocinado</span></li>
+        </ul>
+      </div>
+      <article class="servicio">
+        <figure class="foto servicio-foto arco" style="--foco: 72% 50%" data-bloque="Servicios.Foto1" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-servicio-1.jpg">
+          <img src="img/servicio-1.jpg" width="1600" height="1066" alt="Fer Vargas en el atril de la conferencia de prensa de la Copa Value de la LNBP" loading="lazy">
+        </figure>
+        <h3 data-bloque="Servicios.Nombre1" data-tipo="texto" data-agente="copy">Comunicación deportiva</h3>
+        <p data-bloque="Servicios.Detalle1" data-tipo="texto" data-agente="copy">Redes, boletines, ruedas de prensa y vocería para tu club o torneo.</p>
+      </article>
+      <article class="servicio">
+        <figure class="foto servicio-foto" style="--foco: 66% 50%" data-bloque="Servicios.Foto2" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-servicio-2.jpg">
+          <img src="img/servicio-2.jpg" width="1600" height="1066" alt="Fer Vargas entrevista a un jugador campeón con su medalla, con una cámara de televisión en primer plano" loading="lazy">
+        </figure>
+        <h3 data-bloque="Servicios.Nombre2" data-tipo="texto" data-agente="copy">Contenido y entrevistas</h3>
+        <p data-bloque="Servicios.Detalle2" data-tipo="texto" data-agente="copy">Reels, cápsulas y entrevistas a pie de cancha con los protagonistas.</p>
+      </article>
+      <article class="servicio">
+        <figure class="foto servicio-foto" style="--foco: 32% 40%" data-bloque="Servicios.Foto3" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-servicio-3.jpg">
+          <img src="img/servicio-3.jpg" width="1600" height="1067" alt="Fer Vargas con diadema de transmisión en la mesa de narración de un partido de Diablos Rojos" loading="lazy">
+        </figure>
+        <h3 data-bloque="Servicios.Nombre3" data-tipo="texto" data-agente="copy">Conducción y transmisiones</h3>
+        <p data-bloque="Servicios.Detalle3" data-tipo="texto" data-agente="copy">Lanzamientos, finales y programas en vivo con voz de baloncesto.</p>
+      </article>
+    </section>
+
+    <section class="panorama" id="cobertura" data-seccion="PANORAMA" aria-labelledby="titulo-panorama">
+      <figure class="foto panorama-foto" data-bloque="Panorama.Foto" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-panorama.jpg">
+        <img src="img/panorama.jpg" width="1600" height="1067" alt="Panel de entrenadores y directivos frente al trofeo en la presentación de la Copa Value" loading="lazy">
+      </figure>
+      <div class="panorama-tarjeta">
+        <h2 id="titulo-panorama" data-bloque="Panorama.Titulo" data-tipo="texto" data-agente="copy">Donde se juega, <em>ahí estamos.</em></h2>
+        <p data-bloque="Panorama.Texto" data-tipo="texto" data-agente="copy">LNBP, LNBP Femenil, CIBACOPA, FIBA 3x3, Los Ocho Grandes y la Liga ABE.</p>
+        <p class="panorama-pie" data-bloque="Panorama.Pie" data-tipo="texto" data-agente="copy">Finales · lanzamientos · torneos</p>
+      </div>
+    </section>
+
+    <section class="programas" id="programas" data-seccion="EXPERIENCIAS" aria-labelledby="titulo-programas">
+      <div class="programas-cabecera">
+        <div>
+          <p class="indice" data-bloque="Programas.Indice" data-tipo="texto" data-agente="diseno">03 · Programas</p>
+          <h2 id="titulo-programas" data-bloque="Programas.Titulo" data-tipo="texto" data-agente="copy">Contenido<br><em>de todos los días.</em></h2>
+        </div>
+        <p data-bloque="Programas.Intro" data-tipo="texto" data-agente="copy">En YouTube, Facebook e Instagram. Análisis, historias y la nota del día.</p>
+      </div>
+      <div class="planes">
+        <article class="plan">
+          <figure class="foto plan-foto" style="--foco: 40% 40%" data-bloque="Programas.Foto1" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-programa-1.jpg">
+            <img src="img/programa-1.jpg" width="1600" height="1067" alt="Fer Vargas narra con diadema y micrófono junto a la duela" loading="lazy">
+          </figure>
+          <h3 data-bloque="Programas.Nombre1" data-tipo="texto" data-agente="copy">14” en vivo</h3>
+          <p data-bloque="Programas.Detalle1" data-tipo="texto" data-agente="copy">Análisis de la jornada con invitados y la opinión de la afición.</p>
+          <div class="plan-pie" data-bloque="Programas.Pie1" data-tipo="caja" data-agente="frontend"><span>En vivo</span><a href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">YouTube →</a></div>
+        </article>
+        <article class="plan">
+          <figure class="foto plan-foto" style="--foco: 45% 30%" data-bloque="Programas.Foto2" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-programa-2.jpg">
+            <img src="img/programa-2.jpg" width="1600" height="1067" alt="Fer Vargas habla a cámara con el micrófono en la duela durante una final" loading="lazy">
+          </figure>
+          <h3 data-bloque="Programas.Nombre2" data-tipo="texto" data-agente="copy">Conociendo a fondo</h3>
+          <p data-bloque="Programas.Detalle2" data-tipo="texto" data-agente="copy">Series que entran a la casa de los clubes: instalaciones, directivos y proyecto.</p>
+          <div class="plan-pie" data-bloque="Programas.Pie2" data-tipo="caja" data-agente="frontend"><span>Por capítulos</span><a href="https://www.instagram.com/14segundos_/" target="_blank" rel="noopener">Instagram →</a></div>
+        </article>
+        <article class="plan">
+          <figure class="foto plan-foto" style="--foco: 45% 35%" data-bloque="Programas.Foto3" data-tipo="foto" data-agente="imagenes" data-boceto="img/obra/boceto-programa-3.jpg">
+            <img src="img/programa-3.jpg" width="1600" height="1067" alt="Fer Vargas sonríe con un balón en la mano en el set del lanzamiento de la LNBP Femenil" loading="lazy">
+          </figure>
+          <h3 data-bloque="Programas.Nombre3" data-tipo="texto" data-agente="copy">Lanzamientos y eventos</h3>
+          <p data-bloque="Programas.Detalle3" data-tipo="texto" data-agente="copy">Presentaciones de temporada, conferencias y paneles con la liga y sus marcas.</p>
+          <div class="plan-pie" data-bloque="Programas.Pie3" data-tipo="caja" data-agente="frontend"><span>Cada temporada</span><a href="ceo.html#galeria">Galería →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cifras-seccion" data-seccion="OPINIONES" aria-label="Misión y cifras">
+      <div>
+        <blockquote class="cita" data-bloque="Cifras.Cita" data-tipo="texto" data-agente="copy">Vivimos, comunicamos e impulsamos el deporte <em>con pasión.</em></blockquote>
+        <div class="autor" data-bloque="Cifras.Autor" data-tipo="caja" data-agente="diseno">
+          <img src="img/logo.svg" alt="" width="46" height="46">
+          <span><strong>14 Segundos</strong>Nuestra misión</span>
+        </div>
+      </div>
+      <ul class="cifras">
+        <li data-bloque="Cifras.Cifra1" data-tipo="texto" data-agente="copy" data-contar><em>1,727</em><br>publicaciones en Instagram</li>
+        <li data-bloque="Cifras.Cifra2" data-tipo="texto" data-agente="copy" data-contar><em>3,113</em><br>seguidores en Instagram</li>
+        <li data-bloque="Cifras.Cifra3" data-tipo="texto" data-agente="copy" data-contar><em>150</em><br>videos en YouTube</li>
+        <li data-bloque="Cifras.Cifra4" data-tipo="texto" data-agente="copy" data-contar><em>14</em><br>segundos para atacar</li>
+      </ul>
+    </section>
+
+    <section class="contacto" id="contacto" data-seccion="RESERVA" aria-labelledby="titulo-contacto">
+      <div>
+        <p class="indice" data-bloque="Contacto.Indice" data-tipo="texto" data-agente="diseno">04 · Contacto</p>
+        <h2 id="titulo-contacto" data-bloque="Contacto.Titulo" data-tipo="texto" data-agente="copy">¿Hacemos<br><em>equipo?</em></h2>
+      </div>
+      <div class="contacto-lado">
+        <p data-bloque="Contacto.Texto" data-tipo="texto" data-agente="copy">Cuéntanos de tu club, liga, torneo o marca y te respondemos con una propuesta.</p>
+        <a class="boton boton-claro boton-contacto" href="https://ig.me/m/14segundos_" target="_blank" rel="noopener" data-bloque="Contacto.Boton" data-tipo="caja" data-agente="frontend">Escríbenos por Instagram →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie" data-seccion="PIE">
+    <div class="pie-alto">
+      <p class="pie-marca" data-bloque="Pie.Marca" data-tipo="texto" data-agente="marca">14 Segundos</p>
+      <p class="pie-lema" data-bloque="Pie.Lema" data-tipo="texto" data-agente="copy">Vivimos, comunicamos e impulsamos<br>el deporte con pasión.</p>
     </div>
-  </div>
-  <ul class="datos">
-    <li><b data-num="1700">1,700+</b><span>publicaciones</span></li>
-    <li><b data-num="150">150+</b><span>videos y entrevistas</span></li>
-    <li><b>LNBP · CIBACOPA · 3x3</b><span>cobertura en cancha</span></li>
-  </ul>
-</section>
-
-<div class="cinta" aria-hidden="true"><div>LNBP ✦ CIBACOPA ✦ FIBA 3X3 ✦ 8 GRANDES ✦ NBA ✦ LIGA ABE ✦ PODCAST ✦ 14” EN VIVO ✦ LNBP ✦ CIBACOPA ✦ FIBA 3X3 ✦ 8 GRANDES ✦ NBA ✦ LIGA ABE ✦ PODCAST ✦ 14” EN VIVO ✦</div></div>
-
-<section class="bloque" id="nosotros">
-  <div class="dos">
-    <div>
-      <p class="kicker">Nosotros</p>
-      <h2>14 segundos para cambiar un partido</h2>
+    <div class="pie-fila">
+      <p data-bloque="Pie.Agencia" data-tipo="texto" data-agente="copy"><em>La agencia</em><br>Comunicación deportiva<br>Baloncesto mexicano</p>
+      <p data-bloque="Pie.Redes" data-tipo="caja" data-agente="seo"><em>Redes</em><br><a href="https://www.instagram.com/14segundos_/" target="_blank" rel="noopener">Instagram @14segundos_</a><br><a href="https://www.facebook.com/14segundosmasalladeljuego" target="_blank" rel="noopener">Facebook 14” Sports</a><br><a href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">YouTube Fer Vargas</a></p>
+      <p data-bloque="Pie.Ceo" data-tipo="caja" data-agente="revision"><em>CEO</em><br>Fer Vargas<br><a href="ceo.html">Perfil y galería de fotos →</a></p>
     </div>
-    <div class="texto">
-      <p>En baloncesto, 14 segundos son el reloj de posesión después de un rebote ofensivo: poco tiempo, mucha decisión. Así trabajamos: rápido, cerca de la jugada y con criterio.</p>
-      <p>14 Segundos es una agencia de comunicación y contenido deportivo. Entrevistamos a jugadores, entrenadores y directivos; producimos programas, cápsulas y transmisiones; y ayudamos a clubes, ligas, academias y marcas a contar su historia y conectar con su afición.</p>
-    </div>
-  </div>
-</section>
+    <p class="pie-legal">© <span id="anio">2026</span> 14 Segundos Sports Agency</p>
+  </footer>
 
-<section class="bloque oscuro" id="servicios">
-  <p class="kicker">Servicios</p>
-  <h2>Lo que hacemos por tu club, liga o marca</h2>
-  <div class="tarjetas">
-    <article class="tarjeta"><span class="num">01</span><h3>Comunicación deportiva</h3><p>Estrategia de redes, boletines, ruedas de prensa y vocería para clubes, ligas y torneos.</p></article>
-    <article class="tarjeta"><span class="num">02</span><h3>Producción de contenido</h3><p>Entrevistas, reels, cápsulas, series documentales y cobertura de eventos con calidad para redes y TV.</p></article>
-    <article class="tarjeta"><span class="num">03</span><h3>Podcast y transmisiones</h3><p>Programas en vivo, análisis y mesas de opinión en YouTube y Facebook, con invitados del medio.</p></article>
-    <article class="tarjeta"><span class="num">04</span><h3>Representación y marca personal</h3><p>Impulsamos la imagen de jugadores y entrenadores: perfil, contenido, medios y vínculos con patrocinadores.</p></article>
-    <article class="tarjeta"><span class="num">05</span><h3>Eventos y torneos</h3><p>Difusión y producción para torneos 3x3, ligas estudiantiles, clínicas y presentaciones de equipo.</p></article>
-    <article class="tarjeta"><span class="num">06</span><h3>Marcas y patrocinios</h3><p>Activaciones y contenido patrocinado que conecta a las marcas con la comunidad del baloncesto.</p></article>
-  </div>
-</section>
-
-<section class="bloque" id="programas">
-  <p class="kicker">Programas</p>
-  <h2>Nuestro contenido</h2>
-  <div class="programas">
-    <article class="prog destacado">
-      <span class="etiqueta">EN VIVO</span>
-      <h3>14” en vivo</h3>
-      <p>Análisis de la jornada de la LNBP y del baloncesto nacional e internacional, con invitados y la opinión de la afición.</p>
-      <a href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">Ver en YouTube →</a>
-    </article>
-    <article class="prog"><h3>14 Segundos al Día</h3><p>La nota del día en formato corto: resultados, fichajes y lo que tienes que saber.</p></article>
-    <article class="prog"><h3>Conociendo a fondo</h3><p>Series que entran a la casa de los clubes: instalaciones, directivos y el proyecto deportivo, como la serie con Soles de Mexicali.</p></article>
-    <article class="prog"><h3>Entrevistas</h3><p>Conversaciones largas con protagonistas: Orlando Méndez (Capitanes CDMX), Zeus García (ADEMEBA USA), Horacio Llamas, Manuel Raga y Antonio Ayala.</p></article>
-    <article class="prog"><h3>Las zapas de la semana</h3><p>Los tenis que se vieron en la duela y en la NBA, con estilo y datos.</p></article>
-    <article class="prog"><h3>LNBP Retro</h3><p>La historia del baloncesto mexicano en partidos, figuras y momentos que hay que conocer.</p></article>
-  </div>
-</section>
-
-<section class="bloque gris" id="cobertura">
-  <p class="kicker">Cobertura</p>
-  <h2>Donde se juega, ahí estamos</h2>
-  <div class="cobertura">
-    <div><h3>Profesional</h3><p>Liga Nacional de Baloncesto Profesional (LNBP) y CIBACOPA: previas, finales de zona, presentaciones y vestidores.</p></div>
-    <div><h3>FIBA 3x3</h3><p>Circuito 3x3 en México: torneos, jugadores y la selección nacional.</p></div>
-    <div><h3>8 Grandes y Liga ABE</h3><p>Baloncesto universitario: Los Ocho Grandes, la Liga ABE y el talento que viene.</p></div>
-    <div><h3>Formación</h3><p>Academias y programas juveniles como The Ultimate Basketball Academy y Mi Sueño Olímpico.</p></div>
-    <div><h3>Internacional</h3><p>NBA, Euroliga y los mexicanos que juegan fuera del país.</p></div>
-    <div><h3>Más deporte</h3><p>Fórmula 1, salud y educación a través del deporte.</p></div>
-  </div>
-</section>
-
-<section class="bloque" id="fer-vargas">
-  <div class="dos ceo">
-    <a class="ceo-foto real" href="ceo.html"><img src="img/ceo/moodtv-4-t.jpg" alt="Fer Vargas" loading="lazy" width="427" height="640"></a>
-    <div class="texto">
-      <p class="kicker">CEO y conductor</p>
-      <h2>Fer Vargas</h2>
-      <p>Periodista deportivo especializado en baloncesto, con trabajo en medios como Efekto TV y Estadio. Fundó 14 Segundos para dar al baloncesto mexicano la cobertura cercana y constante que merece, y para apoyar la salud y la educación a través del deporte.</p>
-      <p>Conduce <b>14” en vivo</b> y las entrevistas del canal.</p>
-      <a class="btn" href="ceo.html" style="margin-top:1.4rem">Ver perfil y galería de fotos →</a>
-    </div>
-  </div>
-</section>
-
-<section class="bloque oscuro" id="contacto">
-  <div class="dos">
-    <div>
-      <p class="kicker">Contacto</p>
-      <h2>¿Hacemos equipo?</h2>
-      <p class="texto">Cuéntanos de tu club, liga, torneo o marca. Te respondemos con una propuesta.</p>
-    </div>
-    <form class="form" id="form">
-      <label>Nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Organización<input name="org" autocomplete="organization"></label>
-      <label>¿Qué necesitas?
-        <select name="tema">
-          <option>Comunicación deportiva</option>
-          <option>Producción de contenido</option>
-          <option>Entrevista o cobertura</option>
-          <option>Patrocinio / marca</option>
-          <option>Otro</option>
-        </select>
-      </label>
-      <label>Mensaje<textarea name="msg" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Enviar por Instagram</button>
-      <p class="nota" id="nota">Al enviar, copiamos tu mensaje y abrimos nuestro Instagram para que lo pegues en un mensaje directo.</p>
-    </form>
-  </div>
-  <ul class="redes">
-    <li><a href="https://www.instagram.com/14segundos_/" target="_blank" rel="noopener">Instagram<span>@14segundos_</span></a></li>
-    <li><a href="https://www.facebook.com/14segundosmasalladeljuego" target="_blank" rel="noopener">Facebook<span>14” Sports</span></a></li>
-    <li><a href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">YouTube<span>14” Sports Fer Vargas</span></a></li>
-  </ul>
-</section>
-</main>
-
-<footer class="pie">
-  <img src="img/logo.svg" alt="" width="36" height="36">
-  <p>© <span id="anio">2026</span> 14 Segundos Sports Agency · Más allá del juego</p></footer>
-
-<script src="js/main.js?v=20261210a" defer></script>
+  <link rel="stylesheet" href="construccion.css">
+  <script src="construccion.js" defer></script>
 </body>
 </html>

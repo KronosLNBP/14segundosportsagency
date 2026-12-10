@@ -1,0 +1,63 @@
+/* Estilos del modo construcción. Solo actúan cuando html tiene la clase "construyendo". */
+html.construyendo { scroll-behavior: auto !important; scrollbar-width: none; cursor: none; }
+html.construyendo::-webkit-scrollbar { display: none; }
+html.construyendo body * { cursor: none !important; }
+html.construyendo.cb-visita, html.construyendo.cb-visita body * { cursor: auto !important; }
+
+/* Aire bajo el pie para que los paneles no tapen su contenido al terminar. */
+html.construyendo [data-seccion="PIE"] { padding-bottom: 230px !important; }
+
+.cb-oculto { opacity: 0 !important; transition: none !important; animation: none !important; }
+.cb-aparece { animation: cb-aparece .4s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes cb-aparece { from { opacity: 0; scale: .94; } }
+.cb-palabra, .cb-texto { all: unset; }
+.cb-letra { all: unset; opacity: 0; }
+.cb-letra.cb-visible { opacity: 1; }
+.cb-lienzo { position: absolute; pointer-events: none; image-rendering: pixelated; }
+
+.cb-capa { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden;
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; text-align: left; }
+.cb-capa * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cb-cursor { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; }
+.cb-cursor svg { display: block; fill: var(--c); stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+.cb-cursor span { position: absolute; left: 12px; top: 19px; padding: 4px 9px; border-radius: 4px 9px 9px 9px; background: var(--c);
+  color: #fff; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
+.cb-cursor.cb-activo span { outline: 2px solid #fff; }
+
+.cb-hueco { position: absolute; border: 1px dashed rgb(90 110 130 / .45); }
+.cb-hueco::before { content: ""; position: absolute; left: 8px; top: 8px; width: min(46%, 220px); height: min(30%, 16px); border-radius: 3px; background: rgb(110 120 135 / .28); }
+.cb-hueco-foto { background: rgb(110 125 140 / .08); }
+.cb-marco { position: absolute; border: 1.5px solid var(--c); z-index: 1; }
+.cb-marco::before, .cb-marco::after { content: ""; position: absolute; width: 9px; height: 9px; background: #fff; border: 2px solid var(--c); }
+.cb-marco::before { left: -5px; top: -5px; }
+.cb-marco::after { right: -5px; bottom: -5px; }
+.cb-nombre { position: absolute; left: -2px; bottom: 100%; margin-bottom: 4px !important; padding: 4px 8px !important; border-radius: 5px;
+  background: #14161c; color: #fff; font: 600 12px/1.2 ui-monospace, Menlo, monospace; white-space: nowrap;
+  box-shadow: inset 3px 0 0 var(--c); }
+.cb-medida { position: absolute; left: 50%; top: 100%; translate: -50% 5px; padding: 2px 7px !important; border-radius: 4px;
+  background: var(--c); color: #fff; font-size: 11px; white-space: nowrap; }
+
+.cb-barra { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; display: flex; align-items: center; gap: 14px;
+  padding: 10px 20px 10px 12px !important; border-radius: 999px; background: #14161c; color: #fff; white-space: nowrap;
+  box-shadow: 0 8px 30px rgb(0 0 0 / .35); z-index: 4; }
+.cb-caras { display: flex; }
+.cb-caras i { width: 24px; height: 24px; margin-left: -6px !important; border: 2px solid #14161c; border-radius: 50%;
+  display: grid; place-items: center; font: 700 10px/1 -apple-system, sans-serif; color: #fff; }
+.cb-caras i:first-child { margin-left: 0 !important; }
+.cb-seccion { min-width: 112px; color: #aeb6c8; font-size: 11px; letter-spacing: .08em; }
+.cb-pista { width: 150px; height: 6px; border-radius: 9px; background: #333a4a; overflow: hidden; }
+.cb-pista div { width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #facc15); }
+.cb-pct { min-width: 84px; font-variant-numeric: tabular-nums; }
+.cb-barra em { font-style: normal; font-weight: 500; color: #aeb6c8; font-size: 11px; border-left: 1px solid #3a4152; padding-left: 14px !important; }
+
+.cb-registro { position: absolute; right: 18px; bottom: 82px; width: 310px; padding: 12px 14px !important; border-radius: 12px;
+  background: rgb(20 22 28 / .94); color: #e8ebf2; box-shadow: 0 8px 30px rgb(0 0 0 / .35); z-index: 2; }
+.cb-registro h4 { font: 700 11px/1 -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8f99ae; padding-bottom: 6px !important; }
+.cb-registro ul { list-style: none; height: 128px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cb-registro li { display: flex; align-items: center; gap: 7px; padding: 3px 0 !important; font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.cb-registro time { color: #7d879c; font-variant-numeric: tabular-nums; }
+.cb-registro b { padding: 2px 6px !important; border-radius: 4px; color: #fff; font-size: 10.5px; }
+.cb-registro span { overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 900px) { .cb-registro, .cb-barra em, .cb-seccion { display: none; } }
