@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fer Vargas, CEO · 14 Segundos Sports Agency</title>
+<meta name="description" content="Fer Vargas, CEO y conductor de 14 Segundos Sports Agency. Periodista deportivo especializado en baloncesto. Trayectoria y galería de fotos para medios.">
+<meta property="og:title" content="Fer Vargas · CEO de 14 Segundos">
+<meta property="og:image" content="img/ceo/moodtv-4.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css?v=20261210b">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="marca" href="index.html" aria-label="14 Segundos, inicio">
+    <img src="img/logo.svg" alt="" width="44" height="44">
+    <span>14 SEGUNDOS<small>SPORTS AGENCY</small></span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="menu">
+    <a href="index.html#nosotros">Nosotros</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="index.html#programas">Programas</a>
+    <a href="#galeria">Galería</a>
+    <a href="ceo.html" aria-current="page">CEO</a>
+    <a class="btn-nav" href="index.html#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section class="ceo-hero">
+  <div class="ceo-hero-txt">
+    <p class="kicker">CEO y conductor · 14 Segundos</p>
+    <h1>Fer<br><em>Vargas</em></h1>
+    <p class="lead">Periodista deportivo especializado en baloncesto. Ha conducido lanzamientos de temporada, finales y programas de la LNBP y la LNBP Femenil, y lleva la voz de <b>14” en vivo</b>.</p>
+    <div class="cta">
+      <a class="btn" href="#galeria">Ver galería</a>
+      <a class="btn btn-linea" href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">▶ Su canal</a>
+    </div>
+  </div>
+  <figure class="ceo-retrato">
+    <img src="img/ceo/moodtv-4.jpg" alt="Retrato de Fer Vargas" width="853" height="1280">
+  </figure>
+</section>
+
+<section class="bloque" id="trayectoria">
+  <p class="kicker">Trayectoria</p>
+  <h2>De la duela a la pantalla</h2>
+  <ol class="linea">
+    <li><span>Televisión</span><h3>La Duela TV · Faul y Cuenta · Efekto TV</h3><p>Programas de baloncesto y deporte en televisión, conducción y análisis.</p></li>
+    <li><span>LNBP</span><h3>Lanzamientos de temporada</h3><p>Conductor de presentaciones de la Liga Nacional de Baloncesto Profesional y de la LNBP Femenil.</p></li>
+    <li><span>Finales</span><h3>Cobertura en cancha</h3><p>Finales de Fuerza Regia, Astros, Abejas, Aguacateros, Soles y la Final femenil; entrevistas a pie de duela.</p></li>
+    <li><span>Eventos</span><h3>Copa Value, 3x3 y Ocho Grandes</h3><p>Conferencias de prensa, paneles y torneos de 3x3 y baloncesto universitario.</p></li>
+    <li><span>Formación</span><h3>Conferencias</h3><p>Pláticas para estudiantes, como en la UNAM, sobre periodismo y baloncesto.</p></li>
+  </ol>
+</section>
+
+<section class="bloque oscuro" id="galeria">
+  <div class="gal-cab">
+    <div>
+      <p class="kicker">Galería</p>
+      <h2>Fotos para medios</h2>
+      <p class="texto">Toca una foto para verla en grande y descargarla. Para notas, carteles y redes, menciona a 14 Segundos.</p>
+    </div>
+    <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar fotos"></div>
+  </div>
+  <div class="galeria" id="galeria-grid"></div>
+</section>
+</main>
+
+<div class="visor" id="visor" hidden>
+  <button class="v-cerrar" aria-label="Cerrar">×</button>
+  <button class="v-ant" aria-label="Foto anterior">‹</button>
+  <figure><img id="v-img" alt=""><figcaption><span id="v-tit"></span><a id="v-desc" class="btn" download>Descargar foto</a></figcaption></figure>
+  <button class="v-sig" aria-label="Foto siguiente">›</button>
+</div>
+
+<footer class="pie">
+  <img src="img/logo.svg" alt="" width="36" height="36">
+  <p>© <span id="anio">2026</span> 14 Segundos Sports Agency · Más allá del juego</p>
+</footer>
+
+<script type="module" src="js/ceo.js?v=20261210b"></script>
+</body>
+</html>

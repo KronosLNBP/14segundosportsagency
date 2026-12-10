@@ -124,3 +124,48 @@ nav a:hover{opacity:1;color:var(--naranja2)}
   *{animation:none!important;transition:none!important}
   .rev{opacity:1;transform:none}
 }
+
+/* Página CEO */
+nav a[aria-current]{color:var(--naranja2);opacity:1}
+.ceo-hero{background:var(--negro);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:2rem;padding:clamp(2.5rem,6vw,5rem) clamp(1rem,6vw,5rem) 0;position:relative;overflow:hidden}
+.ceo-hero::before{content:"14”";position:absolute;right:-2rem;top:-3rem;font-family:var(--display);font-size:clamp(14rem,30vw,26rem);line-height:1;color:rgba(255,106,19,.12);pointer-events:none}
+.ceo-hero-txt{position:relative;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.ceo-hero h1{color:#fff;font-size:clamp(4rem,11vw,8.5rem);margin-bottom:1.2rem}
+.ceo-hero h1 em{font-style:normal;color:var(--naranja)}
+.ceo-retrato{position:relative;justify-self:center;width:min(440px,100%)}
+.ceo-retrato img{width:100%;height:auto;border-radius:24px 24px 0 0;mask-image:linear-gradient(#000 82%,transparent)}
+.linea{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;counter-reset:l}
+.linea li{border-top:3px solid var(--naranja);padding-top:1rem}
+.linea span{font-weight:800;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.linea h3{margin:.4rem 0}
+.gal-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem}
+.gal-cab h2{margin-bottom:.8rem}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem}
+.filtros button{font:600 .9rem var(--base);color:#d4d4d8;background:transparent;border:1px solid #3a3a42;border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+.filtros button[aria-selected="true"]{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:.6rem}
+.foto{position:relative;overflow:hidden;border-radius:12px;background:#1b1b20}
+.foto.alta{grid-row:span 2}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.foto:hover img{transform:scale(1.05)}
+.foto span{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .6rem;font-size:.8rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .2s}
+.foto:hover span,.foto:focus span{opacity:1}
+.visor{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.93);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;padding:1rem}
+.visor[hidden]{display:none}
+.visor figure{display:grid;justify-items:center;gap:1rem;min-width:0}
+.visor img{max-width:100%;max-height:78vh;border-radius:8px}
+.visor figcaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;color:#fff;font-weight:600}
+.visor button{background:rgba(255,255,255,.08);border:0;color:#fff;font-size:2.4rem;width:52px;height:52px;border-radius:50%;cursor:pointer;line-height:1}
+.visor button:hover{background:var(--naranja)}
+.v-cerrar{position:absolute;top:1rem;right:1rem}
+.ceo-foto.real{background:none;padding:0;overflow:hidden}
+.ceo-foto.real img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:900px){
+  .ceo-hero{grid-template-columns:1fr}
+  .ceo-retrato{width:min(320px,80%)}
+  .ceo-hero-txt{padding-bottom:0}
+  .linea{grid-template-columns:1fr}
+  .galeria{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .visor{grid-template-columns:1fr;padding:3.5rem .5rem 1rem}
+  .v-ant,.v-sig{display:none}
+}
