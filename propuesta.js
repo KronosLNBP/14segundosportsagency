@@ -205,3 +205,87 @@ if (!quieto && 'IntersectionObserver' in window) {
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
   revisar();
 })();
+
+/* ===== Ronda 1 ===== */
+// Intro: reloj de posesión 14 → 0 con bocina. Una vez por sesión; un clic la salta.
+(() => {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  let visto = false;
+  try { visto = sessionStorage.getItem('ik14-intro') === '1'; sessionStorage.setItem('ik14-intro', '1'); } catch {}
+  if (visto || quieto) { document.documentElement.classList.add('sin-intro'); return; }
+  const num = document.getElementById('intro-num');
+  document.body.style.overflow = 'hidden';
+  let n = 14, fin = false;
+  const cerrar = () => {
+    if (fin) return; fin = true;
+    intro.classList.add('fuera');
+    document.body.style.overflow = '';
+    setTimeout(() => intro.remove(), 800);
+  };
+  const tic = setInterval(() => {
+    n--; num.textContent = Math.max(n, 0);
+    if (n <= 0) { clearInterval(tic); intro.classList.add('bocina'); setTimeout(cerrar, 380); }
+  }, 85);
+  intro.addEventListener('click', () => { clearInterval(tic); cerrar(); });
+  addEventListener('keydown', () => { clearInterval(tic); cerrar(); }, { once: true });
+})();
+
+// Reloj del menú: 14 arriba de la página, 0 al llegar al final; bocina al tocar cero.
+(() => {
+  const reloj = document.getElementById('reloj-nav');
+  if (!reloj) return;
+  const arco = reloj.querySelector('.rn-avance'), txt = reloj.querySelector('span');
+  const largo = 2 * Math.PI * 19;
+  let previo = -1, pendiente = false;
+  const pintar = () => {
+    pendiente = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const v = Math.ceil(14 * (1 - p));
+    arco.style.strokeDashoffset = largo * p;
+    if (v !== previo) {
+      txt.textContent = v;
+      reloj.classList.toggle('cero', v === 0);
+      previo = v;
+    }
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }, { passive: true });
+  addEventListener('resize', pintar);
+  pintar();
+})();
+
+// Marcador: los LED cuentan al aparecer.
+(() => {
+  const leds = document.querySelectorAll('.marcador .led[data-num]');
+  if (!leds.length || quieto || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { leds.forEach(contar); io.disconnect(); }
+  }), { threshold: .4 });
+  io.observe(document.querySelector('.marcador'));
+})();
+
+// Videos: la miniatura se cambia por el video al tocarla (no carga YouTube hasta que alguien lo pide).
+(() => {
+  const modal = document.createElement('div');
+  modal.className = 'vid-modal'; modal.hidden = true;
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Video');
+  modal.innerHTML = '<button class="vid-cerrar" type="button" aria-label="Cerrar video">×</button><div class="vid-modal-caja"></div>';
+  document.body.appendChild(modal);
+  const caja = modal.querySelector('.vid-modal-caja');
+  let origen = null;
+  const cerrar = () => { modal.hidden = true; caja.innerHTML = ''; document.body.style.overflow = ''; origen?.focus(); };
+  modal.querySelector('.vid-cerrar').addEventListener('click', cerrar);
+  modal.addEventListener('click', (e) => { if (e.target === modal) cerrar(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) cerrar(); });
+  document.querySelectorAll('.vid[data-id]').forEach((b) => {
+    const titulo = b.querySelector('b')?.textContent || 'Video';
+    b.setAttribute('aria-label', 'Reproducir: ' + titulo);
+    b.addEventListener('click', () => {
+      origen = b;
+      caja.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${titulo.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      modal.hidden = false; document.body.style.overflow = 'hidden';
+      modal.querySelector('.vid-cerrar').focus();
+    });
+  });
+})();

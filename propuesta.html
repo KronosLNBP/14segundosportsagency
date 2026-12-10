@@ -11,19 +11,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="propuesta.css?v=20261210h">
-  <script src="propuesta.js?v=20261210h" defer></script>
+  <link rel="stylesheet" href="propuesta.css?v=20261210i">
+  <script src="propuesta.js?v=20261210i" defer></script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-reloj"><span id="intro-num">14</span><small>Reloj de posesión</small></div>
+  <p class="intro-marca">14 Segundos · Sports Agency</p>
+</div>
 
 <header class="nav">
   <a class="nav-marca" href="propuesta.html" aria-label="14 Segundos, inicio">
     <img src="img/logo.svg" alt="" width="38" height="38"><span>14 Segundos<small>Sports Agency</small></span>
   </a>
+  <div class="reloj-nav" id="reloj-nav" title="Reloj de posesión: avanza con la página" aria-hidden="true">
+    <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="rn-pista"/><circle cx="22" cy="22" r="19" class="rn-avance"/></svg>
+    <span>14</span>
+  </div>
   <nav class="nav-enlaces" id="menu" aria-label="Principal">
     <a href="#servicios">Servicios</a>
     <a href="#trabajo">Trabajo</a>
     <a href="#programas">Programas</a>
+    <a href="#videos">Videos</a>
     <a href="corporativo.html">Empresas</a>
     <a href="ceo.html">CEO</a>
   </nav>
@@ -127,12 +136,15 @@
     </div>
   </section>
 
-  <!-- CIFRAS -->
-  <section class="cifras" aria-label="Cifras">
-    <div><b data-num="1727">1,727</b><span>publicaciones en Instagram</span></div>
-    <div><b data-num="3113">3,113</b><span>seguidores en Instagram</span></div>
-    <div><b data-num="150">150</b><span>videos en YouTube</span></div>
-    <div><b data-num="6">6</b><span>ligas y circuitos</span></div>
+  <!-- CIFRAS como marcador de arena -->
+  <section class="marcador" aria-label="Cifras de 14 Segundos">
+    <div class="marcador-tablero">
+      <div class="m-celda"><span class="m-label">Publicaciones</span><b class="led" data-num="1727">1,727</b><span class="m-sub">Instagram</span></div>
+      <div class="m-celda"><span class="m-label">Seguidores</span><b class="led" data-num="3113">3,113</b><span class="m-sub">Instagram</span></div>
+      <div class="m-centro"><span class="m-label">Posesión</span><b class="led led-reloj">14</b><span class="m-sub">segundos para atacar</span></div>
+      <div class="m-celda"><span class="m-label">Videos</span><b class="led" data-num="150">150</b><span class="m-sub">YouTube</span></div>
+      <div class="m-celda"><span class="m-label">Ligas</span><b class="led" data-num="6">6</b><span class="m-sub">y circuitos</span></div>
+    </div>
   </section>
 
   <!-- PROGRAMAS (estilo Train hard) -->
@@ -157,6 +169,31 @@
         <span class="prog-tag">Diario</span>
         <div><h3>14 Segundos al día</h3><p>La nota del día, en corto.</p></div>
       </a>
+    </div>
+  </section>
+
+
+  <!-- VIDEOS: lo más reciente del canal -->
+  <section class="videos" id="videos" aria-labelledby="titulo-videos">
+    <div class="sec-cab sec-cab-fila">
+      <div>
+        <p class="etiqueta">[ Lo más reciente ]</p>
+        <h2 id="titulo-videos">Dale<br><span>play.</span></h2>
+      </div>
+      <a class="btn btn-linea" href="https://www.youtube.com/@fervarno" target="_blank" rel="noopener">Ver el canal ↗</a>
+    </div>
+    <div class="vids">
+      <button class="vid vid-grande" data-id="Qpfh0gauJY0" type="button">
+        <img src="https://i.ytimg.com/vi/Qpfh0gauJY0/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-txt"><small>Entrevista · 9:59</small><b>Orlando Méndez, General Manager de Capitanes de CDMX</b></span>
+      </button>
+      <div class="vids-lista">
+        <button class="vid" data-id="463rhIC35gk" type="button"><img src="https://i.ytimg.com/vi/463rhIC35gk/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="vid-play" aria-hidden="true"></span><span class="vid-txt"><small>Previa · 11:26</small><b>Final de Zona: Arturo Reyes, Panteras vs Soles</b></span></button>
+        <button class="vid" data-id="KHn4TG7vgHY" type="button"><img src="https://i.ytimg.com/vi/KHn4TG7vgHY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="vid-play" aria-hidden="true"></span><span class="vid-txt"><small>Entrevista · 15:09</small><b>Zeus García, presidente de ADEMEBA USA</b></span></button>
+        <button class="vid" data-id="1a7GP8TDapc" type="button"><img src="https://i.ytimg.com/vi/1a7GP8TDapc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="vid-play" aria-hidden="true"></span><span class="vid-txt"><small>Previa · 8:59</small><b>Marco Navarro: Fuerza Regia, Final de Zona</b></span></button>
+        <button class="vid" data-id="KPYpbrsE8cE" type="button"><img src="https://i.ytimg.com/vi/KPYpbrsE8cE/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="vid-play" aria-hidden="true"></span><span class="vid-txt"><small>Top 10 · 3:41</small><b>UVM vs UNAM, Liga ABE</b></span></button>
+      </div>
     </div>
   </section>
 
