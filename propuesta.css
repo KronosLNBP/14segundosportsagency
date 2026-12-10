@@ -204,3 +204,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outli
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .entra { opacity: 1; transform: none; }
 }
+
+/* Vidrio de la portada */
+.hero-vidrio { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }

@@ -42,3 +42,151 @@ if (!quieto && 'IntersectionObserver' in window) {
   document.querySelectorAll('.manifiesto-txt, .lista li, .pieza, .cifras, .prog, .contacto-txt').forEach((el) => { el.classList.add('entra'); io.observe(el); });
   document.querySelectorAll('.hero-cifras dt').forEach(contar);
 }
+
+/* Portada: la foto de Fer se rompe como vidrio al hacer scroll.
+   Primero aparecen grietas desde el pecho y después los pedazos salen volando,
+   más lejos con cada scroll. Al subir, la foto se arma de nuevo. */
+(() => {
+  const hero = document.querySelector('.hero');
+  const img = document.querySelector('.hero-fer');
+  if (!hero || !img || quieto) return;
+
+  const lienzo = document.createElement('canvas');
+  lienzo.className = 'hero-vidrio';
+  lienzo.setAttribute('aria-hidden', 'true');
+  hero.appendChild(lienzo);
+  const ctx = lienzo.getContext('2d');
+
+  let pedazos = [], dpr = 1, ultimoP = -1, pendiente = false, caja = null;
+  const azar = (() => { let s = 14; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+  const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  function armar() {
+    if (!img.complete || !img.naturalWidth) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const rh = hero.getBoundingClientRect();
+    const ri = img.getBoundingClientRect();
+    lienzo.width = Math.round(rh.width * dpr);
+    lienzo.height = Math.round(rh.height * dpr);
+    caja = { x: ri.left - rh.left, y: ri.top - rh.top, w: ri.width, h: ri.height };
+
+    // Telaraña de vidrio: anillos alrededor del punto de impacto (pecho) y sectores con ángulos irregulares.
+    const movil = rh.width < 700;
+    const SECT = movil ? 14 : 20, ANIL = movil ? 7 : 9;
+    const cx = caja.w * 0.5, cy = caja.h * 0.42;
+    const rMax = Math.hypot(Math.max(cx, caja.w - cx), Math.max(cy, caja.h - cy)) * 1.02;
+    const ang = [];
+    for (let j = 0; j < SECT; j++) ang.push((j + (azar() - 0.5) * 0.7) / SECT * Math.PI * 2);
+    const V = [];
+    for (let k = 0; k <= ANIL; k++) {
+      V.push(ang.map((a) => {
+        if (k === 0) return [cx, cy];
+        const r = rMax * Math.pow(k / ANIL, 1.35) * (k === ANIL ? 1 : 0.86 + azar() * 0.28);
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+      }));
+    }
+
+    pedazos = [];
+    for (let k = 0; k < ANIL; k++) {
+      for (let j = 0; j < SECT; j++) {
+        const j2 = (j + 1) % SECT;
+        const pol = k === 0 ? [V[0][j], V[1][j], V[1][j2]] : [V[k][j], V[k][j2], V[k + 1][j2], V[k + 1][j]];
+        const xs = pol.map((v) => v[0]), ys = pol.map((v) => v[1]);
+        const bx = Math.max(0, Math.floor(Math.min(...xs))), by = Math.max(0, Math.floor(Math.min(...ys)));
+        const bw = Math.min(caja.w, Math.ceil(Math.max(...xs))) - bx, bh = Math.min(caja.h, Math.ceil(Math.max(...ys))) - by;
+        if (bw < 2 || bh < 2) continue;
+        // Cada pedazo se pinta una sola vez en su propio lienzo.
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(bw * dpr); c.height = Math.ceil(bh * dpr);
+        const g = c.getContext('2d');
+        g.scale(dpr, dpr);
+        g.beginPath(); pol.forEach((v, i) => (i ? g.lineTo : g.moveTo).call(g, v[0] - bx, v[1] - by)); g.closePath(); g.clip();
+        g.drawImage(img, -bx, -by, caja.w, caja.h);
+        // Descarta pedazos vacíos (fondo transparente del recorte).
+        const muestra = g.getImageData(0, 0, c.width, c.height).data;
+        let lleno = false;
+        for (let i = 3; i < muestra.length; i += 64) if (muestra[i] > 8) { lleno = true; break; }
+        if (!lleno) continue;
+        const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+        const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
+        const fuerza = 260 + azar() * 520;
+        pedazos.push({
+          c, bx, by, bw, bh, pol, mx, my, anillo: k / ANIL,
+          vx: dx / d * fuerza + (azar() - 0.5) * 120,
+          vy: dy / d * fuerza * 0.7 - 120 - azar() * 160,
+          giro: (azar() - 0.5) * 5,
+          t: 0.08 + 0.55 * (k / ANIL) + azar() * 0.14,
+        });
+      }
+    }
+    ultimoP = -1;
+    pintar();
+  }
+
+  function progreso() {
+    const alto = hero.offsetHeight || 1;
+    return limitar(window.scrollY / (alto * 0.75), 0, 1);
+  }
+
+  function pintar() {
+    pendiente = false;
+    const p = progreso();
+    if (p === ultimoP || !caja) return;
+    ultimoP = p;
+    const enReposo = p <= 0.001;
+    img.style.visibility = enReposo ? 'visible' : 'hidden';
+    lienzo.style.visibility = enReposo ? 'hidden' : 'visible';
+    if (enReposo) return;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+    ctx.setTransform(dpr, 0, 0, dpr, caja.x * dpr, caja.y * dpr);
+
+    // Pedazos en su lugar y grietas sobre ellos.
+    const quietos = [];
+    for (const s of pedazos) {
+      if (p <= s.t) { ctx.drawImage(s.c, s.bx, s.by, s.bw, s.bh); quietos.push(s); }
+    }
+    const grieta = limitar(p / 0.03, 0, 1);
+    const alcance = limitar(p / 0.12, 0, 1); // las grietas avanzan del pecho hacia afuera
+    if (quietos.length) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.strokeStyle = `rgba(255,255,255,${0.6 * grieta})`;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (const s of quietos) { if (s.anillo > alcance) continue; s.pol.forEach((v, i) => (i ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1]))); ctx.closePath(); }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Pedazos en vuelo: salen del impacto, giran, caen y se desvanecen.
+    for (const s of pedazos) {
+      if (p <= s.t) continue;
+      const q = limitar((p - s.t) / 0.38, 0, 1);
+      const e = q * q;
+      const alfa = 1 - Math.pow(q, 1.6);
+      if (alfa <= 0.01) continue;
+      const ox = s.vx * e, oy = s.vy * e + 900 * e * e;
+      const esc = 1 - 0.35 * q;
+      ctx.save();
+      ctx.globalAlpha = alfa;
+      ctx.translate(s.mx + ox, s.my + oy);
+      ctx.rotate(s.giro * e);
+      ctx.scale(esc, esc);
+      ctx.drawImage(s.c, s.bx - s.mx, s.by - s.my, s.bw, s.bh);
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); s.pol.forEach((v, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, v[0] - s.mx, v[1] - s.my)); ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } };
+  let espera;
+  const rearmar = () => { clearTimeout(espera); espera = setTimeout(armar, 150); };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', rearmar);
+  if (img.complete) armar(); else img.addEventListener('load', armar);
+  if (document.fonts) document.fonts.ready.then(rearmar);
+})();
