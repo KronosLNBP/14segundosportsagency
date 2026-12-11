@@ -415,3 +415,41 @@ if (!quieto && 'IntersectionObserver' in window) {
   });
   carta.addEventListener('mouseleave', () => { int.style.transform = ''; });
 })();
+
+/* ===== Ronda 5 ===== */
+// Celular: botón «Hablemos» flotante después de la portada; se oculta al llegar a contacto.
+(() => {
+  const flota = document.getElementById('flota');
+  const hero = document.querySelector('.hero');
+  const contacto = document.getElementById('contacto');
+  if (!flota || !hero) return;
+  let pend = false;
+  const revisar = () => {
+    pend = false;
+    const c = contacto.getBoundingClientRect();
+    const ver = scrollY >= hero.offsetHeight * 0.75 && !(c.top < innerHeight && c.bottom > 0);
+    flota.classList.toggle('ver', ver);
+    flota.inert = !ver;
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(revisar); } }, { passive: true });
+  revisar();
+})();
+
+// Celular: puntos del carrusel del mosaico de trabajo.
+(() => {
+  const mos = document.querySelector('.mosaico');
+  if (!mos) return;
+  const piezas = [...mos.querySelectorAll('.pieza')];
+  const puntos = document.createElement('div');
+  puntos.className = 'mosaico-puntos'; puntos.setAttribute('aria-hidden', 'true');
+  puntos.innerHTML = piezas.map(() => '<span></span>').join('');
+  mos.after(puntos);
+  const marcar = () => {
+    const centro = mos.scrollLeft + mos.clientWidth / 2;
+    let mejor = 0, dist = Infinity;
+    piezas.forEach((p, i) => { const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - centro); if (d < dist) { dist = d; mejor = i; } });
+    puntos.querySelectorAll('span').forEach((s, i) => s.classList.toggle('activo', i === mejor));
+  };
+  mos.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+  marcar();
+})();

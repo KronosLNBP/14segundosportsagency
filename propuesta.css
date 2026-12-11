@@ -419,3 +419,34 @@ html.sin-intro .intro { display: none; }
   .carta { width: min(320px, 86%); }
 }
 @media (max-width: 640px) { .tira-item { height: 240px; } .carta-nombre { font-size: 44px; } }
+
+/* ===== Ronda 5: torneos, mosaico en celular y botón flotante ===== */
+.torneos { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; padding: 0 var(--lado) 120px; }
+.torneos-foto { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--carbon); }
+.torneos-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.torneos-sello { position: absolute; left: 18px; bottom: 6px; font: 400 clamp(90px, 11vw, 170px)/.8 var(--cond); color: transparent; -webkit-text-stroke: 2px var(--naranja); text-shadow: 0 0 40px rgb(255 90 31 / .4); }
+.torneos-lead { color: #d8d8d8; font-size: 19px; margin: 22px 0 26px; max-width: 38ch; }
+.torneos-lista { margin-bottom: 30px; border-top: 1px solid var(--linea); }
+.torneos-lista li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--linea); }
+.torneos-lista b { font: 400 22px var(--cond); text-transform: uppercase; color: var(--naranja); }
+.torneos-lista span { color: #bdbdbd; }
+
+.flota { display: none; }
+@media (max-width: 1000px) {
+  .torneos { grid-template-columns: 1fr; gap: 36px; }
+  .flota { position: fixed; z-index: 46; right: 12px; bottom: 14px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px;
+    background: var(--naranja); color: #111; font: 700 15px var(--base); box-shadow: 0 12px 30px rgb(255 90 31 / .35);
+    transform: translateY(140%); transition: transform .45s cubic-bezier(.2,.9,.25,1.15); }
+  .flota.ver { transform: none; }
+}
+@media (max-width: 640px) {
+  .torneos-lista li { grid-template-columns: 1fr; gap: 2px; }
+  /* Mosaico como carrusel deslizable */
+  .mosaico { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--lado) * -1); padding: 0 var(--lado) 12px; scrollbar-width: none; }
+  .mosaico::-webkit-scrollbar { display: none; }
+  .pieza, .pieza.grande, .pieza.ancha { flex: none; width: 82vw; height: 360px; scroll-snap-align: center; }
+  .mosaico-puntos { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+  .mosaico-puntos span { width: 8px; height: 8px; border-radius: 99px; background: #3a3a3a; transition: width .25s, background-color .25s; }
+  .mosaico-puntos span.activo { width: 24px; background: var(--naranja); }
+}
+@media (min-width: 641px) { .mosaico-puntos { display: none; } }
