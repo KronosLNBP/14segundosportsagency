@@ -16,7 +16,7 @@ img { display: block; max-width: 100%; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--cond); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
 h2 { font-size: clamp(48px, 7vw, 120px); }
-h2 span { color: var(--naranja); }
+h2 .acento { color: var(--naranja); }
 .etiqueta { color: var(--naranja); font: 600 13px var(--base); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
 
