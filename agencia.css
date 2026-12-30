@@ -205,3 +205,11 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
 .nav.solida .logo-negro, .nav.abierta .logo-negro { display: block; }
 .pie .marca img { height: 56px; }
 @media (max-width: 600px) { .nav .marca img { height: 38px; } }
+
+/* Fotos sin Fer (30 dic): mosaico de 3 y cuatro tarjetas de deporte */
+.mosaico .m-vertical { grid-row: span 2; }
+.canchas .c-1 { grid-column: span 4; } .canchas .c-2 { grid-column: span 2; } .canchas .c-3 { grid-column: span 3; } .canchas .c-4 { grid-column: span 3; }
+.hero-foto { object-position: center 35%; }
+@media (max-width: 1000px) { .canchas .c-1 { grid-column: span 2; } .canchas .c-2, .canchas .c-3, .canchas .c-4 { grid-column: span 1; } .canchas .c-4 { grid-column: span 2; } }
+@media (max-width: 600px) { .canchas .c-1, .canchas .c-2, .canchas .c-3, .canchas .c-4 { grid-column: span 1; } .mosaico .m-vertical { grid-row: span 2; } }
+.legal a { text-decoration: underline; }
