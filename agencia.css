@@ -347,3 +347,9 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
 .logos li { overflow: hidden; }
 .logos li a { min-height: 0; }
 @media (max-width: 600px) { .logos img { max-height: 92px; } }
+
+/* Aliados: 2 logos anchos (LNBP y LNBP Femenil con Value) + 4 */
+.logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.logos .logo-ancho { grid-column: span 2; }
+@media (max-width: 1000px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .logos .logo-ancho { grid-column: span 2; } }
