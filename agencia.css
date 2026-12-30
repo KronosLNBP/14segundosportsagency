@@ -197,3 +197,11 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
   .tarjeta, .redes a, .mosaico img, .cancha img, .menu, .nav { transition: none; }
 }
 .nav.abierta .marca em { color: var(--teal-hondo); }
+
+/* Logo oficial (14 Segundos · Agency Sports): blanco sobre la foto y el pie, carbón con el menú sólido */
+.marca img { width: auto; height: 48px; }
+.nav .logo-negro { display: none; }
+.nav.solida .logo-blanco, .nav.abierta .logo-blanco { display: none; }
+.nav.solida .logo-negro, .nav.abierta .logo-negro { display: block; }
+.pie .marca img { height: 56px; }
+@media (max-width: 600px) { .nav .marca img { height: 38px; } }

@@ -148,3 +148,6 @@ h1 em { color: var(--duela); }
   .co-form-nota { overflow-wrap: anywhere; }
   .co-form, .co-form * { min-width: 0; max-width: 100%; }
 }
+
+.marca .marca-logo { width: auto; height: 48px; }
+@media (max-width: 700px) { .marca .marca-logo { width: auto; height: 36px; } }
