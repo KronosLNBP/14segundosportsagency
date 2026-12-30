@@ -213,3 +213,51 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
 @media (max-width: 1000px) { .canchas .c-1 { grid-column: span 2; } .canchas .c-2, .canchas .c-3, .canchas .c-4 { grid-column: span 1; } .canchas .c-4 { grid-column: span 2; } }
 @media (max-width: 600px) { .canchas .c-1, .canchas .c-2, .canchas .c-3, .canchas .c-4 { grid-column: span 1; } .mosaico .m-vertical { grid-row: span 2; } }
 .legal a { text-decoration: underline; }
+
+/* Contenido del documento PORTAL 14" (30 dic) */
+.ligas a:hover b { color: var(--teal); }
+.dif { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.dif h2 { font-size: clamp(34px, 4.4vw, 56px); }
+.dif-lead { margin: 0 0 18px; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.5; font-weight: 500; color: var(--carbon); }
+.dif-texto p:last-child { margin: 0; color: var(--suave); font-size: 17px; }
+.tarjetas-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tarjetas-4 .tarjeta { padding: 34px 32px 36px; }
+.tarjetas-4 .tarjeta h3 { font-size: 24px; }
+#promotora { padding-top: clamp(80px, 10vw, 128px); }
+.proyectos { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.proyecto { position: relative; display: flex; align-items: flex-end; min-height: 380px; overflow: hidden; border-radius: 14px; padding: 30px 28px; }
+.proyecto h3 { font-size: 23px; line-height: 1.25; }
+.proyecto p:last-child { margin: 12px 0 0; font-size: 15px; }
+.p-foto { color: #fff; background: var(--carbon); }
+.p-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35,42,49,.1) 20%, rgba(35,42,49,.95) 100%); }
+.p-foto > div { position: relative; z-index: 1; }
+.p-foto p:last-child { color: #d6d2c6; }
+.p-teal { background: var(--teal); color: var(--carbon-hondo); }
+.p-teal .chip { color: var(--carbon-hondo); border-color: rgba(35,42,49,.35); background: rgba(255,255,255,.25); }
+.p-oscuro { background: var(--carbon); color: #fff; }
+.p-oscuro p:last-child { color: var(--claro-suave); }
+.p-oscuro .chip { color: var(--naranja-2); border-color: rgba(255,87,34,.45); background: rgba(255,87,34,.1); }
+.ceo-txt { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.ceo-txt h2 { font-size: clamp(34px, 4.4vw, 56px); }
+.ceo-lead { margin: 22px 0 0; font-size: 19px; color: #d6d2c6; max-width: 480px; }
+.ceo-lista { list-style: none; margin: 0; padding: 0; }
+.ceo-lista li { padding: 18px 0; border-top: 1px solid var(--carbon-linea); color: var(--claro-suave); font-size: 15px; }
+.ceo-lista li:last-child { border-bottom: 1px solid var(--carbon-linea); }
+.ceo-lista b { display: block; margin-bottom: 4px; color: #fff; font-weight: 600; font-size: 16.5px; }
+@media (max-width: 1000px) {
+  .dif, .ceo-txt { grid-template-columns: minmax(0, 1fr); }
+  .proyectos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .proyectos .p-foto { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .tarjetas-4, .proyectos { grid-template-columns: minmax(0, 1fr); }
+  .proyectos .p-foto { grid-column: span 1; }
+  .proyecto { min-height: 300px; }
+}
+#aliados .ligas-in { padding: 44px 0; font-size: clamp(18px, 1.8vw, 24px); }
+#aliados .ligas-in span { font-size: 12.5px; }
+#nosotros { padding-top: clamp(72px, 9vw, 112px); }
+#ceo { background: var(--carbon); }
+#ceo .ceo-lista li { border-color: #4a5762; }
+.p-foto .chip { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(35,42,49,.55); }
