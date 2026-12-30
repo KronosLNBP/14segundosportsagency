@@ -1,6 +1,6 @@
 :root{
-  --negro:#0b0b0c; --tinta:#16161a; --gris:#f2f0ec; --blanco:#fff;
-  --naranja:#ff6a13; --naranja2:#ff8a3d; --texto:#2a2a2e; --suave:#8b8b93;
+  --negro:#2f3841; --tinta:#283039; --gris:#ece8dc; --blanco:#fff; --teal:#77aaae;
+  --naranja:#ff5722; --naranja2:#ff7a4d; --texto:#2f3841; --suave:#6b7a80;
   --display:"Anton","Impact","Arial Narrow",sans-serif;
   --base:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -29,12 +29,12 @@ nav a:hover{opacity:1;color:var(--naranja2)}
 /* Hero */
 .hero{position:relative;overflow:hidden;background:var(--negro);color:#fff;padding:clamp(3rem,8vw,6.5rem) clamp(1rem,6vw,5rem) 2.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;min-height:calc(100vh - 64px)}
 .hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(ellipse 60% 55% at 78% 45%,rgba(255,106,19,.28),transparent 70%),
+  radial-gradient(ellipse 60% 55% at 78% 45%,rgba(255,87,34,.28),transparent 70%),
   repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.035) 79px 80px);pointer-events:none}
 .hero-txt{position:relative;order:1}
 .hero h1{color:#fff;font-size:clamp(3.4rem,10vw,8rem);margin-bottom:1.3rem}
 .hero h1 em{font-style:normal;color:var(--naranja)}
-.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34rem;color:#d4d4d8}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34rem;color:#c9d6d6}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .btn{display:inline-block;background:var(--naranja);color:#fff;text-decoration:none;font-weight:800;padding:.9rem 1.5rem;border-radius:99px;border:2px solid var(--naranja);cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px);background:var(--naranja2)}
@@ -58,7 +58,7 @@ nav a:hover{opacity:1;color:var(--naranja2)}
 
 /* Bloques */
 .bloque{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,6vw,5rem)}
-.oscuro{background:var(--negro);color:#d4d4d8}
+.oscuro{background:var(--negro);color:#c9d6d6}
 .oscuro h2,.oscuro h3{color:#fff}
 .gris{background:var(--gris)}
 .dos{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
@@ -66,16 +66,16 @@ nav a:hover{opacity:1;color:var(--naranja2)}
 .texto{font-size:1.08rem}
 
 .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
-.tarjeta{background:var(--tinta);border:1px solid #26262c;border-radius:18px;padding:1.6rem;transition:border-color .2s,transform .2s}
+.tarjeta{background:var(--tinta);border:1px solid #3d4853;border-radius:18px;padding:1.6rem;transition:border-color .2s,transform .2s}
 .tarjeta:hover{border-color:var(--naranja);transform:translateY(-3px)}
 .num{font-family:var(--display);color:var(--naranja);font-size:1.1rem;display:block;margin-bottom:1rem}
 
 .programas{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .prog{border:2px solid var(--negro);border-radius:18px;padding:1.6rem;position:relative}
 .prog a{display:inline-block;margin-top:1rem;font-weight:800;color:var(--naranja);text-decoration:none}
-.destacado{grid-row:span 2;background:var(--negro);color:#d4d4d8;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;overflow:hidden}
+.destacado{grid-row:span 2;background:var(--negro);color:#c9d6d6;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;overflow:hidden}
 .destacado h3{color:#fff;font-size:2.6rem}
-.destacado::before{content:"14”";position:absolute;top:-1.5rem;right:-.5rem;font-family:var(--display);font-size:11rem;color:rgba(255,106,19,.18);line-height:1}
+.destacado::before{content:"14”";position:absolute;top:-1.5rem;right:-.5rem;font-family:var(--display);font-size:11rem;color:rgba(255,87,34,.18);line-height:1}
 .etiqueta{position:absolute;top:1.2rem;left:1.4rem;background:#e11d2e;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.15em;padding:.3rem .6rem;border-radius:6px}
 .etiqueta::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:.4rem;vertical-align:1px;animation:latido 1.2s infinite}
 @keyframes latido{50%{opacity:.2}}
@@ -85,21 +85,21 @@ nav a:hover{opacity:1;color:var(--naranja2)}
 
 .ceo{align-items:center}
 .ceo-foto{aspect-ratio:4/5;border-radius:24px;background:
-  radial-gradient(circle at 50% 38%,rgba(255,106,19,.55),transparent 60%),var(--negro);display:grid;place-items:center;max-width:420px}
+  radial-gradient(circle at 50% 38%,rgba(255,87,34,.55),transparent 60%),var(--negro);display:grid;place-items:center;max-width:420px}
 .ceo-foto span{font-family:var(--display);font-size:8rem;color:#fff}
 
-.form{display:grid;gap:1rem;background:var(--tinta);border:1px solid #26262c;border-radius:20px;padding:1.6rem}
+.form{display:grid;gap:1rem;background:var(--tinta);border:1px solid #3d4853;border-radius:20px;padding:1.6rem}
 .form label{display:grid;gap:.35rem;font-weight:600;font-size:.88rem;color:#fff}
-.form input,.form select,.form textarea{font:inherit;font-weight:400;color:#fff;background:#0f0f12;border:1px solid #33333a;border-radius:10px;padding:.75rem .9rem}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;color:#fff;background:#0f0f12;border:1px solid #4a5762;border-radius:10px;padding:.75rem .9rem}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--naranja);border-color:transparent}
 .nota{font-size:.82rem;color:var(--suave)}
 .redes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
-.redes a{display:block;text-decoration:none;font-family:var(--display);font-size:1.8rem;color:#fff;border:1px solid #33333a;border-radius:16px;padding:1.2rem 1.4rem;transition:.2s}
+.redes a{display:block;text-decoration:none;font-family:var(--display);font-size:1.8rem;color:#fff;border:1px solid #4a5762;border-radius:16px;padding:1.2rem 1.4rem;transition:.2s}
 .redes a:hover{background:var(--naranja);border-color:var(--naranja)}
 .redes span{display:block;font:400 .9rem var(--base);color:#bbb}
 .redes a:hover span{color:#fff}
 
-.pie{background:#000;color:var(--suave);text-align:center;padding:2.2rem 1rem;display:grid;justify-items:center;gap:.6rem;font-size:.88rem}
+.pie{background:#1f262c;color:var(--suave);text-align:center;padding:2.2rem 1rem;display:grid;justify-items:center;gap:.6rem;font-size:.88rem}
 
 /* Aparición */
 .rev{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
@@ -112,7 +112,7 @@ nav a:hover{opacity:1;color:var(--naranja2)}
   .destacado{grid-row:auto}
   .redes{grid-template-columns:1fr}
   .menu-btn{display:flex}
-  nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--negro);padding:.5rem 1.2rem 1.2rem;transform:translateY(-120%);transition:transform .3s;border-bottom:1px solid #26262c}
+  nav{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--negro);padding:.5rem 1.2rem 1.2rem;transform:translateY(-120%);transition:transform .3s;border-bottom:1px solid #3d4853}
   nav a{padding:.9rem 0;border-bottom:1px solid #222;font-size:1.05rem}
   nav .btn-nav{margin-top:.8rem;text-align:center;border:0}
   .top.abierto nav{transform:none}
@@ -128,12 +128,12 @@ nav a:hover{opacity:1;color:var(--naranja2)}
 /* Página CEO */
 nav a[aria-current]{color:var(--naranja2);opacity:1}
 .ceo-hero{background:var(--negro);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:2rem;padding:clamp(2.5rem,6vw,5rem) clamp(1rem,6vw,5rem) 0;position:relative;overflow:hidden}
-.ceo-hero::before{content:"14”";position:absolute;right:-2rem;top:-3rem;font-family:var(--display);font-size:clamp(14rem,30vw,26rem);line-height:1;color:rgba(255,106,19,.12);pointer-events:none}
+.ceo-hero::before{content:"14”";position:absolute;right:-2rem;top:-3rem;font-family:var(--display);font-size:clamp(14rem,30vw,26rem);line-height:1;color:rgba(255,87,34,.12);pointer-events:none}
 .ceo-hero-txt{position:relative;padding-bottom:clamp(2.5rem,6vw,5rem)}
 .ceo-hero h1{color:#fff;font-size:clamp(4rem,11vw,8.5rem);margin-bottom:1.2rem}
 .ceo-hero h1 em{font-style:normal;color:var(--naranja)}
 .ceo-retrato{position:relative;justify-self:center;width:min(440px,100%)}
-.ceo-retrato img{width:100%;height:auto;border-radius:24px 24px 0 0;mask-image:linear-gradient(#000 82%,transparent)}
+.ceo-retrato img{width:100%;height:auto;border-radius:24px 24px 0 0;mask-image:linear-gradient(#1f262c 82%,transparent)}
 .linea{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;counter-reset:l}
 .linea li{border-top:3px solid var(--naranja);padding-top:1rem}
 .linea span{font-weight:800;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
@@ -141,7 +141,7 @@ nav a[aria-current]{color:var(--naranja2);opacity:1}
 .gal-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:2rem}
 .gal-cab h2{margin-bottom:.8rem}
 .filtros{display:flex;flex-wrap:wrap;gap:.5rem}
-.filtros button{font:600 .9rem var(--base);color:#d4d4d8;background:transparent;border:1px solid #3a3a42;border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+.filtros button{font:600 .9rem var(--base);color:#c9d6d6;background:transparent;border:1px solid #3a3a42;border-radius:99px;padding:.5rem 1rem;cursor:pointer}
 .filtros button[aria-selected="true"]{background:var(--naranja);border-color:var(--naranja);color:#fff}
 .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:.6rem}
 .foto{position:relative;overflow:hidden;border-radius:12px;background:#1b1b20}
@@ -173,8 +173,8 @@ nav a[aria-current]{color:var(--naranja2);opacity:1}
 /* Tema editorial (igual que la portada nueva): Garamond, papel y naranja duela. */
 @font-face { font-family: "Catorce Garamond"; src: url("../fonts/garamond.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Catorce Garamond"; src: url("../fonts/garamond-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-:root { --display: "Catorce Garamond", Georgia, serif; --naranja: #c2410c; --naranja2: #f08a3c; --gris: #f5f1ea; --texto: #151515; }
-body { background: #f5f1ea; }
+:root { --display: "Catorce Garamond", Georgia, serif; --naranja: #c2410c; --naranja2: #f08a3c; --gris: #ece8dc; --texto: #151515; }
+body { background: #ece8dc; }
 h1, h2, h3 { text-transform: none; letter-spacing: -.012em; line-height: 1.04; }
 h1 em, h2 em { font-style: italic; }
 .ceo-hero h1 { line-height: .96; }
