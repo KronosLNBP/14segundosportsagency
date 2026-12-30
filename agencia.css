@@ -353,3 +353,9 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
 .logos .logo-ancho { grid-column: span 2; }
 @media (max-width: 1000px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .logos .logo-ancho { grid-column: span 2; } }
+
+/* Aliados: 2 anchos + 5 (Circuito Pro 3x3) */
+.logos { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.logos li { grid-column: span 2; }
+.logos .logo-ancho { grid-column: span 5; }
+@media (max-width: 1000px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logos li { grid-column: span 1; } .logos .logo-ancho, .logos .logo-ultimo { grid-column: span 2; } }
