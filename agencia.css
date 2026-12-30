@@ -261,3 +261,5 @@ h1 em, h2 em { font-style: italic; font-weight: 300; }
 #ceo { background: var(--carbon); }
 #ceo .ceo-lista li { border-color: #4a5762; }
 .p-foto .chip { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(35,42,49,.55); }
+.correo { display: inline-block; margin-top: 22px; padding: 14px 22px; border-radius: 8px; background: var(--carbon); color: #fff; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.correo:hover { background: var(--carbon-hondo); }
